@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Pedra, Papel e Tesoura</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 40px; }
+        button { font-size: 40px; margin: 10px; padding: 10px 20px; cursor: pointer; }
+        #placar { font-size: 20px; margin-top: 20px; }
+        #resultado { font-size: 24px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Pedra, Papel e Tesoura</h1>
+    <input id="nome" placeholder="Seu nome">
+    <div>
+        <button onclick="jogar('pedra')">✊</button>
+        <button onclick="jogar('papel')">✋</button>
+        <button onclick="jogar('tesoura')">✌️</button>
+    </div>
+    <div id="resultado"></div>
+    <div id="placar">Vitórias: 0 | Empates: 0 | Derrotas: 0</div>
+
+    <script>
+        const placar = { vitoria: 0, empate: 0, derrota: 0 };
+        const emoji = { pedra: '✊', papel: '✋', tesoura: '✌️' };
+
+        async function jogar(jogada) {
+            const nome = document.getElementById('nome').value || 'Jogador';
+            // sem barra inicial, para funcionar também atrás do proxy do Code Server
+            const resposta = await fetch('jokenpo/jogar?nome=' + encodeURIComponent(nome) + '&jogada=' + jogada);
+            const dados = await resposta.json();
+
+            if (dados.resultado === 'invalido') {
+                document.getElementById('resultado').innerText = dados.mensagem;
+                return;
+            }
+            placar[dados.resultado]++;
+            document.getElementById('resultado').innerText =
+                emoji[dados.jogador] + ' x ' + emoji[dados.computador] + ' — ' + dados.mensagem;
+            document.getElementById('placar').innerText =
+                'Vitórias: ' + placar.vitoria + ' | Empates: ' + placar.empate + ' | Derrotas: ' + placar.derrota;
+        }
+    </script>
+</body>
+</html>
