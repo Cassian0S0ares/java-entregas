@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Multa</title>
+</head>
+<body>
+    <h1>Calculadora de Multa</h1>
+    <label>Dias de atraso: <input type="number" id="dias" value="10"></label>
+    <label>Tipo de aluno:
+        <select id="tipo">
+            <option value="COMUM">Comum</option>
+            <option value="VIP">VIP</option>
+        </select>
+    </label>
+    <button onclick="calcularMulta()">Calcular Multa</button>
+    <p>Valor da multa: <span id="resultado"></span></p>
+
+    <script>
+        async function calcularMulta() {
+            const dias = document.getElementById("dias").value;
+            const tipo = document.getElementById("tipo").value;
+            const resposta = await fetch("multa/" + dias + "/" + tipo);
+            document.getElementById("resultado").innerText = await resposta.text();
+        }
+    </script>
+</body>
+</html>
