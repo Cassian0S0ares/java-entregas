@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Adivinhe o Dado</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; }
+        button { font-size: 2rem; margin: 4px; width: 60px; }
+        #face { font-size: 6rem; }
+    </style>
+</head>
+<body>
+    <h1>Adivinhe o Dado</h1>
+    <p><input id="nome" placeholder="Seu nome"></p>
+    <div id="botoes"></div>
+    <div id="face">🎲</div>
+    <p id="mensagem"></p>
+    <p><a href="index.html">Voltar</a></p>
+    <script>
+        const faces = ['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+        const botoes = document.getElementById('botoes');
+        for (let i = 1; i <= 6; i++) {
+            const b = document.createElement('button');
+            b.textContent = faces[i];
+            b.onclick = () => jogar(i);
+            botoes.appendChild(b);
+        }
+        function jogar(palpite) {
+            const nome = document.getElementById('nome').value || 'Jogador';
+            fetch('jogo/jogar?nome=' + encodeURIComponent(nome) + '&palpite=' + palpite)
+                .then(r => r.json())
+                .then(d => {
+                    document.getElementById('face').textContent = d.resultado === 0 ? '🎲' : faces[d.resultado];
+                    const msg = document.getElementById('mensagem');
+                    msg.textContent = d.mensagem;
+                    msg.style.color = d.acertou ? 'green' : 'red';
+                });
+        }
+    </script>
+</body>
+</html>
