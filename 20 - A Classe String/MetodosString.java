@@ -1,43 +1,35 @@
 public class MetodosString {
     public static void main(String[] args) {
-        // length(): índices vão de 0 até length() - 1
-        System.out.println("\"Mike.W\".length() = " + "Mike.W".length()); // 6
+        System.out.println("\"Maria.S\".length() = " + "Maria.S".length());
 
-        // indexOf(char) e indexOf(char, início)
-        String telefone = "404-543-2345";
+        String telefone = "011-543-2345";
         int primeiroHifen = telefone.indexOf('-');
         int segundoHifen = telefone.indexOf('-', primeiroHifen + 1);
-        System.out.println("Hífens nos índices " + primeiroHifen + " e " + segundoHifen); // 3 e 7
+        System.out.println("Hífens nos índices " + primeiroHifen + " e " + segundoHifen);
 
-        // charAt(int)
-        String nome = "Susan";
-        System.out.println("charAt(0) = " + nome.charAt(0) + ", charAt(3) = " + nome.charAt(3)); // S, a
+        String nome = "Susana";
+        System.out.println("charAt(0) = " + nome.charAt(0) + ", charAt(3) = " + nome.charAt(3));
 
-        // substring(início) e substring(início, fim) - o fim não entra
-        String frase = "Hello, World!";
-        System.out.println(frase.substring(0, 5));  // Hello
-        System.out.println(frase.substring(7, 11)); // Worl
-        System.out.println(frase.substring(7));     // World!
+        String frase = "Olá, Mundo!";
+        System.out.println("substring(0, 3) = " + frase.substring(0, 3));
+        System.out.println("substring(5, 9) = " + frase.substring(5, 9));
+        System.out.println("substring(5) = " + frase.substring(5));
 
-        // replace troca todas as ocorrências; replaceFirst só a primeira
         String banana = "banana";
-        System.out.println(banana.replace('a', 'o'));        // bonono
-        System.out.println(banana.replaceFirst("an", "AN")); // bANana
+        System.out.println("replace('a', 'o') = " + banana.replace('a', 'o'));
+        System.out.println("replaceFirst(\"an\", \"AN\") = " + banana.replaceFirst("an", "AN"));
 
-        // Strings são imutáveis: concat() devolve uma nova String, é preciso reatribuir
-        String s = "Fred";
-        s.concat(" Smith");
-        System.out.println(s); // Fred
-        s = s.concat(" Smith");
-        System.out.println(s); // Fred Smith
+        String s = "João";
+        s.concat(" Silva");
+        System.out.println("Sem reatribuir: " + s);
+        s = s.concat(" Silva");
+        System.out.println("Reatribuindo: " + s);
 
-        // Concatenação com +: a ordem importa
-        System.out.println("Total: " + 17 + 17);   // Total: 1717
-        System.out.println("Total: " + (17 + 17)); // Total: 34
+        System.out.println("Total: " + 17 + 17);
+        System.out.println("Total: " + (17 + 17));
 
-        // compareTo(): negativo, zero ou positivo (ordem lexicográfica)
-        System.out.println("cab".compareTo("car"));             // negativo
-        System.out.println("car".compareTo("car"));             // 0
-        System.out.println("computer".compareTo("comparison")); // positivo
+        System.out.println("\"bola\".compareTo(\"bolo\") = " + "bola".compareTo("bolo"));
+        System.out.println("\"bolo\".compareTo(\"bolo\") = " + "bolo".compareTo("bolo"));
+        System.out.println("\"computador\".compareTo(\"comparação\") = " + "computador".compareTo("comparação"));
     }
 }

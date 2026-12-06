@@ -8,14 +8,14 @@ public class Calculator4 {
 
     public double findTotal(double price, String name) {
         boolean presente = person8Price + alexPrice > 0;
-        if (presente && (name.equals("Person8") || name.equals("Alex"))) {
-            System.out.println(name + ": $0.0");
+        if (presente && (name.equals("Pessoa8") || name.equals("Alex"))) {
+            System.out.println(name + ": R$ 0.0");
             return 0;
         }
         double total = price * (1 + tax + tip);
         double share = (person8Price + alexPrice) * (1 + tax + tip) / payingGuests;
         total += share;
-        System.out.println(name + ": $" + total);
+        System.out.println(name + ": R$ " + total);
         return total;
     }
 }

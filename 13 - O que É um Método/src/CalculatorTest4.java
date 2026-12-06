@@ -1,7 +1,7 @@
 public class CalculatorTest4 {
     public static void main(String[] args) {
-        String[] names = {"Person1", "Person2", "Person3", "Person4",
-                          "Person5", "Person6", "Person7", "Person8", "Alex"};
+        String[] names = {"Pessoa1", "Pessoa2", "Pessoa3", "Pessoa4",
+                          "Pessoa5", "Pessoa6", "Pessoa7", "Pessoa8", "Alex"};
         double[] prices = {10, 12, 9, 8, 7, 15, 11, 30, 20};
 
         Calculator4 calc = new Calculator4();
@@ -10,7 +10,7 @@ public class CalculatorTest4 {
         for (int i = 0; i < names.length; i++) {
             mesa += calc.findTotal(prices[i], names[i]);
         }
-        System.out.println("Total da mesa: $" + mesa);
+        System.out.println("Total da mesa: R$ " + mesa);
 
         calc.person8Price = prices[7];
         calc.alexPrice = prices[8];
@@ -20,6 +20,6 @@ public class CalculatorTest4 {
         for (int i = 0; i < names.length; i++) {
             mesa2 += calc.findTotal(prices[i], names[i]);
         }
-        System.out.println("Total da mesa: $" + mesa2);
+        System.out.println("Total da mesa: R$ " + mesa2);
     }
 }
