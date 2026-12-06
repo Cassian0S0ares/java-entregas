@@ -14,7 +14,7 @@ public class DiasDoMes {
             case 6:
             case 9:
             case 11:
-                dias = 30; // fall-through: vários cases caem no mesmo bloco
+                dias = 30;
                 break;
             default:
                 dias = 31;

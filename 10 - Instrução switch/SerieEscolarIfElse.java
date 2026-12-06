@@ -6,13 +6,13 @@ public class SerieEscolarIfElse {
         System.out.print("Digite a série (9 a 12): ");
         int serie = scanner.nextInt();
         if (serie == 9) {
-            System.out.println("Freshman");
+            System.out.println("Calouro (1º ano)");
         } else if (serie == 10) {
-            System.out.println("Sophomore");
+            System.out.println("Segundanista (2º ano)");
         } else if (serie == 11) {
-            System.out.println("Junior");
+            System.out.println("Terceiranista (3º ano)");
         } else if (serie == 12) {
-            System.out.println("Senior");
+            System.out.println("Formando (4º ano)");
         } else {
             System.out.println("Série inválida");
         }

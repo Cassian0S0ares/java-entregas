@@ -7,16 +7,16 @@ public class SerieEscolar {
         int serie = scanner.nextInt();
         switch (serie) {
             case 9:
-                System.out.println("Freshman");
+                System.out.println("Calouro (1º ano)");
                 break;
             case 10:
-                System.out.println("Sophomore");
+                System.out.println("Segundanista (2º ano)");
                 break;
             case 11:
-                System.out.println("Junior");
+                System.out.println("Terceiranista (3º ano)");
                 break;
             case 12:
-                System.out.println("Senior");
+                System.out.println("Formando (4º ano)");
                 break;
             default:
                 System.out.println("Série inválida");

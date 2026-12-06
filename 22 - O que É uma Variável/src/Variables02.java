@@ -1,10 +1,10 @@
 public class Variables02 {
 
     public static void main(String[] args) {
-        String x = "kitty";
+        String x = "gatinho";
         System.out.println(x);
 
-        x = "bunny";
+        x = "coelhinho";
         System.out.println(x);
     }
 }
