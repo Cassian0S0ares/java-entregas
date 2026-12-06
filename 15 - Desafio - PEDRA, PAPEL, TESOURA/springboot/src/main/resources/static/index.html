@@ -27,7 +27,6 @@
 
         async function jogar(jogada) {
             const nome = document.getElementById('nome').value || 'Jogador';
-            // sem barra inicial, para funcionar também atrás do proxy do Code Server
             const resposta = await fetch('jokenpo/jogar?nome=' + encodeURIComponent(nome) + '&jogada=' + jogada);
             const dados = await resposta.json();
 

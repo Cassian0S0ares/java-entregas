@@ -14,7 +14,6 @@ import org.springframework.web.bind.annotation.RestController;
 public class JokenpoController {
     private final Random random = new Random();
 
-    // GET /jokenpo/jogar?nome=Ana&jogada=pedra
     @GetMapping("/jogar")
     public Map<String, Object> jogar(@RequestParam(defaultValue = "Jogador") String nome,
                                      @RequestParam String jogada) {

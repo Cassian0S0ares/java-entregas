@@ -1,6 +1,5 @@
 import java.util.Scanner;
 
-// Exemplo do deck: lê 10 notas numa matriz, exibe com for-each e calcula a média.
 public class StudentScores {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);

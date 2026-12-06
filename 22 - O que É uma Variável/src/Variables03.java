@@ -1,13 +1,6 @@
 public class Variables03 {
 
     public static void main(String[] args) {
-        // Seis erros corrigidos:
-        // 1. int intVar1 = true;   -> valor não combinava com o tipo
-        // 2. intVar3 = 3;          -> faltava o tipo na declaração
-        // 3. doublevAr2            -> grafia errada (maiúsculas/minúsculas)
-        // 4. double doubleVar3 declarada duas vezes -> segunda virou reatribuição
-        // 5. String stringVar1 = 11; -> String precisa de aspas
-        // 6. doubleVar4 usada sem valor inicial -> recebeu 4.1
         boolean bool = true;
         int intVar1 = 1;
         int intVar2 = 2;
