@@ -1,18 +1,10 @@
 package br.com.escola.controle;
 
-import java.util.List;
-
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
 import br.com.escola.modelo.Professor;
 import br.com.escola.repositorio.ProfessorRepository;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/professores")
@@ -25,30 +17,33 @@ public class ProfessorController {
     }
 
     @GetMapping
-    public List<Professor> listar() {
+    public List<Professor> listarTodos() {
         return repositorio.findAll();
     }
 
-    @PostMapping
-    public Professor salvar(@RequestBody Professor professor) {
-        return repositorio.save(professor);
+    @GetMapping("/{id}")
+    public Professor buscarPorId(@PathVariable Long id) {
+        return repositorio.findById(id).orElse(null);
     }
 
-    @GetMapping("/{id}")
-    public Professor buscar(@PathVariable Long id) {
-        return repositorio.findById(id).orElse(null);
+    @PostMapping
+    public Professor salvarNovo(@RequestBody Professor novoProfessor) {
+        return repositorio.save(novoProfessor);
+    }
+
+    @PutMapping("/{id}")
+    public Professor atualizar(@PathVariable Long id, @RequestBody Professor professorAtualizado) {
+        Professor professorAntigo = repositorio.findById(id).orElse(null);
+        if (professorAntigo != null) {
+            professorAntigo.setNome(professorAtualizado.getNome());
+            professorAntigo.setEmail(professorAtualizado.getEmail());
+            return repositorio.save(professorAntigo);
+        }
+        return null;
     }
 
     @DeleteMapping("/{id}")
     public void deletar(@PathVariable Long id) {
         repositorio.deleteById(id);
-    }
-
-    @PutMapping("/{id}")
-    public Professor atualizar(@PathVariable Long id, @RequestBody Professor dados) {
-        Professor professor = repositorio.findById(id).orElseThrow();
-        professor.setNome(dados.getNome());
-        professor.setEmail(dados.getEmail());
-        return repositorio.save(professor);
     }
 }

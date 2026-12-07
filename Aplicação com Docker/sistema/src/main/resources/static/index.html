@@ -2,104 +2,225 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>Cadastro de Professores e Cursos</title>
+    <title>Cadastro Oficial de Alunos, Cursos e Professores</title>
     <style>
-        body { font-family: sans-serif; max-width: 700px; margin: 20px auto; padding: 0 16px; }
-        section { border: 1px solid #ccc; border-radius: 8px; padding: 16px; margin-bottom: 20px; }
-        input, button { padding: 6px; margin: 4px 0; }
-        li { margin: 6px 0; }
+        body { font-family: Arial, sans-serif; padding: 20px; background-color: #f4f4f9; }
+        .caixa { background: white; padding: 20px; border-radius: 8px; max-width: 500px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        input, select { width: 90%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; cursor: pointer; border-radius: 4px; font-weight: bold; }
+        button:hover { background: #0056b3; }
+        .botao-deletar { background: #dc3545; margin-left: 10px; padding: 5px 10px; }
+        .botao-deletar:hover { background: #b02a37; }
+        li { margin-bottom: 10px; font-size: 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 5px; }
     </style>
 </head>
 <body>
-    <h1>Cadastro Oficial da Escola</h1>
 
-    <section>
-        <h2>Professores</h2>
-        <input id="professorNome" placeholder="Nome">
-        <input id="professorEmail" type="email" placeholder="E-mail">
-        <button onclick="cadastrarProfessor()">Cadastrar</button>
-        <p><button onclick="listarProfessores()">Atualizar a Lista Manualmente</button></p>
-        <ul id="listaProfessores"></ul>
-    </section>
+    <div class="caixa">
+        <h2>Adicionar Novo Aluno</h2>
+        <input type="text" id="nome" placeholder="Nome completo do Aluno">
+        <input type="email" id="email" placeholder="Endereço de e-mail">
+        <select id="cursoDoAluno">
+            <option value="">Selecione um curso (opcional)</option>
+        </select>
+        <button onclick="salvarAluno()">Cadastrar Aluno no Banco</button>
+    </div>
 
-    <section>
-        <h2>Cursos</h2>
-        <input id="cursoNome" placeholder="Nome do curso">
-        <input id="cursoCarga" type="number" min="1" placeholder="Carga horária">
-        <button onclick="cadastrarCurso()">Cadastrar</button>
-        <p><button onclick="listarCursos()">Atualizar a Lista Manualmente</button></p>
-        <ul id="listaCursos"></ul>
-    </section>
+    <div class="caixa">
+        <h2>Lista Oficial de Alunos</h2>
+        <button onclick="carregarAlunos()">Atualizar a Lista Manualmente</button>
+        <ul id="listaDeAlunos" style="margin-top: 20px; padding-left: 0;"></ul>
+    </div>
+
+    <div class="caixa">
+        <h2>Adicionar Novo Curso</h2>
+        <input type="text" id="nomeCurso" placeholder="Nome do Curso">
+        <input type="number" id="cargaHorariaCurso" placeholder="Carga horária (em horas)">
+        <button onclick="salvarCurso()">Cadastrar Curso no Banco</button>
+    </div>
+
+    <div class="caixa">
+        <h2>Lista Oficial de Cursos</h2>
+        <button onclick="carregarCursos()">Atualizar a Lista Manualmente</button>
+        <ul id="listaDeCursos" style="margin-top: 20px; padding-left: 0;"></ul>
+    </div>
+
+    <div class="caixa">
+        <h2>Adicionar Novo Professor</h2>
+        <input type="text" id="nomeProfessor" placeholder="Nome completo do Professor">
+        <input type="email" id="emailProfessor" placeholder="Endereço de e-mail">
+        <button onclick="salvarProfessor()">Cadastrar Professor no Banco</button>
+    </div>
+
+    <div class="caixa">
+        <h2>Lista Oficial de Professores</h2>
+        <button onclick="carregarProfessores()">Atualizar a Lista Manualmente</button>
+        <ul id="listaDeProfessores" style="margin-top: 20px; padding-left: 0;"></ul>
+    </div>
 
     <script>
-        function itemComBotao(texto, aoDeletar) {
-            const li = document.createElement('li');
-            li.textContent = texto + ' ';
-            const botao = document.createElement('button');
-            botao.textContent = 'Deletar';
-            botao.onclick = aoDeletar;
-            li.appendChild(botao);
-            return li;
-        }
+        async function carregarAlunos() {
+            const resposta = await fetch('alunos');
+            const alunos = await resposta.json();
 
-        async function listarProfessores() {
-            const resposta = await fetch('professores');
-            const professores = await resposta.json();
-            const lista = document.getElementById('listaProfessores');
+            const lista = document.getElementById('listaDeAlunos');
             lista.innerHTML = '';
-            professores.forEach(p => {
-                lista.appendChild(itemComBotao(p.nome + ' - ' + p.email, () => deletarProfessor(p.id)));
+
+            alunos.forEach(aluno => {
+                const item = document.createElement('li');
+                const nomeDoCurso = aluno.curso ? aluno.curso.nome : 'sem curso definido';
+                item.textContent = aluno.nome + ' (' + aluno.email + ') -- Curso: ' + nomeDoCurso;
+
+                const botaoDeletar = document.createElement('button');
+                botaoDeletar.textContent = 'Deletar';
+                botaoDeletar.className = 'botao-deletar';
+                botaoDeletar.onclick = () => deletarAluno(aluno.id);
+                item.appendChild(botaoDeletar);
+
+                lista.appendChild(item);
             });
         }
 
-        async function cadastrarProfessor() {
-            const nome = document.getElementById('professorNome').value;
-            const email = document.getElementById('professorEmail').value;
-            await fetch('professores', {
+        async function salvarAluno() {
+            const caixaNome = document.getElementById('nome');
+            const caixaEmail = document.getElementById('email');
+            const caixaCurso = document.getElementById('cursoDoAluno');
+
+            const novoAluno = {
+                nome: caixaNome.value,
+                email: caixaEmail.value
+            };
+
+            if (caixaCurso.value) {
+                novoAluno.curso = { id: parseInt(caixaCurso.value) };
+            }
+
+            await fetch('alunos', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ nome, email })
+                body: JSON.stringify(novoAluno)
             });
-            document.getElementById('professorNome').value = '';
-            document.getElementById('professorEmail').value = '';
-            listarProfessores();
+
+            caixaNome.value = '';
+            caixaEmail.value = '';
+            caixaCurso.value = '';
+            carregarAlunos();
         }
 
-        async function deletarProfessor(id) {
-            await fetch('professores/' + id, { method: 'DELETE' });
-            listarProfessores();
+        async function deletarAluno(id) {
+            await fetch('alunos/' + id, { method: 'DELETE' });
+            carregarAlunos();
         }
 
-        async function listarCursos() {
+        async function carregarCursos() {
             const resposta = await fetch('cursos');
             const cursos = await resposta.json();
-            const lista = document.getElementById('listaCursos');
+
+            const lista = document.getElementById('listaDeCursos');
             lista.innerHTML = '';
-            cursos.forEach(c => {
-                lista.appendChild(itemComBotao(c.nome + ' - ' + c.cargaHoraria + 'h', () => deletarCurso(c.id)));
+
+            cursos.forEach(curso => {
+                const item = document.createElement('li');
+                item.textContent = curso.nome + ' (' + curso.cargaHoraria + ' horas)';
+
+                const botaoDeletar = document.createElement('button');
+                botaoDeletar.textContent = 'Deletar';
+                botaoDeletar.className = 'botao-deletar';
+                botaoDeletar.onclick = () => deletarCurso(curso.id);
+                item.appendChild(botaoDeletar);
+
+                lista.appendChild(item);
+            });
+
+            preencherSelectDeCursos(cursos);
+        }
+
+        function preencherSelectDeCursos(cursos) {
+            const select = document.getElementById('cursoDoAluno');
+            select.innerHTML = '<option value="">Selecione um curso (opcional)</option>';
+
+            cursos.forEach(curso => {
+                const opcao = document.createElement('option');
+                opcao.value = curso.id;
+                opcao.textContent = curso.nome;
+                select.appendChild(opcao);
             });
         }
 
-        async function cadastrarCurso() {
-            const nome = document.getElementById('cursoNome').value;
-            const cargaHoraria = parseInt(document.getElementById('cursoCarga').value);
+        async function salvarCurso() {
+            const caixaNome = document.getElementById('nomeCurso');
+            const caixaCargaHoraria = document.getElementById('cargaHorariaCurso');
+
+            const novoCurso = {
+                nome: caixaNome.value,
+                cargaHoraria: parseInt(caixaCargaHoraria.value)
+            };
+
             await fetch('cursos', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ nome, cargaHoraria })
+                body: JSON.stringify(novoCurso)
             });
-            document.getElementById('cursoNome').value = '';
-            document.getElementById('cursoCarga').value = '';
-            listarCursos();
+
+            caixaNome.value = '';
+            caixaCargaHoraria.value = '';
+            carregarCursos();
         }
 
         async function deletarCurso(id) {
             await fetch('cursos/' + id, { method: 'DELETE' });
-            listarCursos();
+            carregarCursos();
         }
 
-        listarProfessores();
-        listarCursos();
+        async function carregarProfessores() {
+            const resposta = await fetch('professores');
+            const professores = await resposta.json();
+
+            const lista = document.getElementById('listaDeProfessores');
+            lista.innerHTML = '';
+
+            professores.forEach(professor => {
+                const item = document.createElement('li');
+                item.textContent = professor.nome + ' (' + professor.email + ')';
+
+                const botaoDeletar = document.createElement('button');
+                botaoDeletar.textContent = 'Deletar';
+                botaoDeletar.className = 'botao-deletar';
+                botaoDeletar.onclick = () => deletarProfessor(professor.id);
+                item.appendChild(botaoDeletar);
+
+                lista.appendChild(item);
+            });
+        }
+
+        async function salvarProfessor() {
+            const caixaNome = document.getElementById('nomeProfessor');
+            const caixaEmail = document.getElementById('emailProfessor');
+
+            const novoProfessor = {
+                nome: caixaNome.value,
+                email: caixaEmail.value
+            };
+
+            await fetch('professores', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(novoProfessor)
+            });
+
+            caixaNome.value = '';
+            caixaEmail.value = '';
+            carregarProfessores();
+        }
+
+        async function deletarProfessor(id) {
+            await fetch('professores/' + id, { method: 'DELETE' });
+            carregarProfessores();
+        }
+
+        carregarAlunos();
+        carregarCursos();
+        carregarProfessores();
     </script>
 </body>
 </html>
