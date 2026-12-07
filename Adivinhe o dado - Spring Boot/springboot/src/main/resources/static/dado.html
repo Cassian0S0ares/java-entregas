@@ -2,40 +2,71 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>Adivinhe o Dado</title>
+    <title>Jogo: Adivinhe o Dado</title>
     <style>
-        body { font-family: sans-serif; text-align: center; }
-        button { font-size: 2rem; margin: 4px; width: 60px; }
-        #face { font-size: 6rem; }
+        body { font-family: Arial, sans-serif; padding: 20px; background-color: #f4f4f9; }
+        .caixa { background: white; padding: 20px; border-radius: 8px; max-width: 500px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        input { width: 90%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; cursor: pointer; border-radius: 4px; font-weight: bold; }
+        button:hover { background: #0056b3; }
+        .botao-face { font-size: 36px; padding: 5px 15px; margin: 5px; }
+        #faceDoDado { font-size: 80px; text-align: center; }
+        #mensagem { font-size: 20px; font-weight: bold; text-align: center; }
+        .ganhou { color: #28a745; }
+        .perdeu { color: #dc3545; }
+        a { color: #007bff; text-decoration: none; }
     </style>
 </head>
 <body>
-    <h1>Adivinhe o Dado</h1>
-    <p><input id="nome" placeholder="Seu nome"></p>
-    <div id="botoes"></div>
-    <div id="face">🎲</div>
-    <p id="mensagem"></p>
-    <p><a href="index.html">Voltar</a></p>
+
+    <p><a href="index.html">← Voltar ao menu</a></p>
+
+    <div class="caixa">
+        <h2>Adivinhe o Dado</h2>
+        <input type="text" id="nomeJogador" placeholder="Seu nome">
+        <p>Escolha a face que você acha que vai cair:</p>
+        <div id="botoesDoPalpite"></div>
+    </div>
+
+    <div class="caixa">
+        <h2>Resultado</h2>
+        <div id="faceDoDado">[::] [::]</div>
+        <p id="mensagem">Faça o seu palpite!</p>
+        <p id="detalhes"></p>
+    </div>
+
     <script>
         const faces = ['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
-        const botoes = document.getElementById('botoes');
-        for (let i = 1; i <= 6; i++) {
-            const b = document.createElement('button');
-            b.textContent = faces[i];
-            b.onclick = () => jogar(i);
-            botoes.appendChild(b);
+
+        function criarBotoes() {
+            const area = document.getElementById('botoesDoPalpite');
+            for (let numero = 1; numero <= 6; numero++) {
+                const botao = document.createElement('button');
+                botao.textContent = faces[numero];
+                botao.className = 'botao-face';
+                botao.onclick = () => jogar(numero);
+                area.appendChild(botao);
+            }
         }
-        function jogar(palpite) {
-            const nome = document.getElementById('nome').value || 'Jogador';
-            fetch('jogo/jogar?nome=' + encodeURIComponent(nome) + '&palpite=' + palpite)
-                .then(r => r.json())
-                .then(d => {
-                    document.getElementById('face').textContent = d.resultado === 0 ? '🎲' : faces[d.resultado];
-                    const msg = document.getElementById('mensagem');
-                    msg.textContent = d.mensagem;
-                    msg.style.color = d.acertou ? 'green' : 'red';
-                });
+
+        async function jogar(palpite) {
+            const nome = document.getElementById('nomeJogador').value || 'Jogador';
+
+            const resposta = await fetch('jogo/jogar?nome=' + encodeURIComponent(nome) + '&palpite=' + palpite);
+            const resultado = await resposta.json();
+
+            const mensagem = document.getElementById('mensagem');
+            mensagem.textContent = resultado.mensagem;
+            mensagem.className = resultado.acertou ? 'ganhou' : 'perdeu';
+
+            if (resultado.resultado > 0) {
+                document.getElementById('faceDoDado').textContent = faces[resultado.resultado];
+                document.getElementById('detalhes').textContent =
+                    'Seu palpite: ' + resultado.palpite + ' | O dado caiu em: ' + resultado.resultado;
+            }
         }
+
+        criarBotoes();
     </script>
 </body>
 </html>
