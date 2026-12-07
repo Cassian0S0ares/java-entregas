@@ -1,29 +1,27 @@
 import java.util.Random;
 import java.util.Scanner;
-
 public class JogoCaraCoroaProc {
-    public static void main(String[] args) {
+    public static void main(String[] args)    {
         Scanner scanner = new Scanner(System.in);
         Random random = new Random();
-
-        System.out.print("Escolha cara ou coroa: ");
-        String palpite = scanner.nextLine().trim().toLowerCase();
-
-        if (!palpite.equals("cara") && !palpite.equals("coroa")) {
-            System.out.println("Palpite inválido!");
-            scanner.close();
-            return;
+        System.out.println("Bem-vindo ao jogo!");
+        System.out.println("Cara ou Coroa");
+        System.out.println("Digite 'cara' ou 'coroa': ");
+        String palpiteUsuario = scanner.nextLine().toLowerCase();
+        int resultado = random.nextInt(2);
+        String resultadoMoeda;
+        if (resultado == 0){
+            resultadoMoeda = "cara";
+        } else{
+            resultadoMoeda = "coroa";
         }
-
-        String resultado = random.nextInt(2) == 0 ? "cara" : "coroa";
-        System.out.println("Deu: " + resultado);
-
-        if (palpite.equals(resultado)) {
+        System.out.println("O resultado foi: " + resultadoMoeda);
+        if (palpiteUsuario.equals(resultadoMoeda)){
             System.out.println("Parabéns! Você ganhou");
         } else {
             System.out.println("Perdeu! Tente novamente.");
         }
-
         scanner.close();
+
     }
 }
